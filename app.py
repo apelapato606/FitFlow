@@ -15,17 +15,51 @@ st.set_page_config(page_title="FitTrack | Fitness Routine Tracker", page_icon="ð
 DB = Database()
 
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
-html, body, [class*="css"] {font-family:'DM Sans',sans-serif;}
-.block-container{padding-top:2rem;max-width:1440px}
-[data-testid="stSidebar"]{background:#111827}
-[data-testid="stSidebar"] *{color:#f8fafc}
-[data-testid="stSidebar"] [data-baseweb="select"] *{color:#111827 !important}
-[data-testid="stSidebar"] [data-baseweb="select"] > div{background:#ffffff}
-.hero{background:linear-gradient(120deg,#111827,#1e3a8a);padding:26px 30px;border-radius:18px;color:white;margin-bottom:22px}
-.hero h1{font-size:2rem;margin:0 0 5px 0}.hero p{margin:0;color:#cbd5e1}
-[data-testid="stMetric"]{background:white;padding:18px 20px;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 5px 18px #0f172a0a}
-div[data-testid="stForm"]{background:white;border:1px solid #e2e8f0;padding:20px;border-radius:16px}
+:root{color-scheme:dark;--ft-bg:#080808;--ft-panel:#151515;--ft-panel-2:#1c1c1f;--ft-pink:#E6005C;--ft-red:#B00035;--ft-magenta:#FF2D8D;--ft-white:#F5F5F5;--ft-muted:#B8B8B8;--ft-line:#3b202b}
+html,body,[class*="css"]{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.stApp,[data-testid="stAppViewContainer"],section.main{background:var(--ft-bg);color:var(--ft-white)}
+.block-container{padding:2rem clamp(1rem,4vw,3rem) 3rem;max-width:1480px}
+[data-testid="stHeader"]{background:rgba(8,8,8,.88)}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#111 0%,#151515 65%,#1a0b11 100%);border-right:1px solid #3c1424}
+[data-testid="stSidebar"] *{color:var(--ft-white)}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:var(--ft-muted)}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:.25rem}
+[data-testid="stSidebar"] [role="radiogroup"] label{padding:.55rem .7rem;border-radius:10px;transition:background .18s ease,color .18s ease}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:#32101e}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:linear-gradient(100deg,#5c0928,#28101a);box-shadow:inset 3px 0 var(--ft-magenta)}
+[data-testid="stSidebar"] [data-baseweb="select"] *{color:#f5f5f5!important}
+[data-testid="stSidebar"] [data-baseweb="select"]>div{background:#202024;border-color:#49303a}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#171114 0%,#300718 48%,#58001f 100%);padding:clamp(1.4rem,3vw,2.25rem);border:1px solid #85203f;border-radius:22px;color:var(--ft-white);margin:0 0 1.6rem;box-shadow:0 12px 38px #e6005c1c,inset 0 1px #ffffff12}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-95px;top:-170px;border-radius:50%;background:#ff2d8d33;filter:blur(42px);pointer-events:none}
+.hero h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:750;letter-spacing:-.04em;margin:0 0 .4rem;color:#fff}.hero p{margin:0;color:#e0bdca;font-size:1rem;max-width:850px}
+h1,h2,h3,h4{color:var(--ft-white);letter-spacing:-.025em}h2,h3{margin-top:1.5rem}
+p,li,label,.stMarkdown{color:var(--ft-white)}small,.stCaption,[data-testid="stCaptionContainer"]{color:var(--ft-muted)!important}
+[data-testid="stMetric"]{background:linear-gradient(145deg,#191719,#121212);padding:1.15rem 1.25rem;border:1px solid #45202e;border-radius:17px;box-shadow:0 8px 26px #0008,inset 0 1px #ffffff09;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+[data-testid="stMetric"]:hover{transform:translateY(-2px);border-color:#aa2454;box-shadow:0 10px 30px #e6005c20}
+[data-testid="stMetricLabel"]{color:#d1bfc6!important}[data-testid="stMetricValue"]{color:#fff!important;font-weight:750}[data-testid="stMetricDelta"]{color:#ff78aa!important}
+div[data-testid="stForm"]{background:linear-gradient(145deg,#171617,#121212);border:1px solid #3c2630;padding:1.15rem;border-radius:18px;box-shadow:0 8px 26px #0006}
+[data-testid="stExpander"]{background:#121212;border:1px solid #38212b;border-radius:15px;overflow:hidden;margin:.55rem 0;transition:border-color .18s ease,box-shadow .18s ease}
+[data-testid="stExpander"]:hover{border-color:#7d2342;box-shadow:0 5px 20px #e6005c12}
+[data-testid="stExpander"] summary{color:#fff}
+button[kind="primary"],[data-testid="stFormSubmitButton"] button{background:linear-gradient(105deg,#B00035,#E6005C 65%,#FF2D8D);color:#fff;border:1px solid #ff5a9b;border-radius:11px;font-weight:700;box-shadow:0 5px 18px #e6005c2b;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button[kind="primary"]:hover,[data-testid="stFormSubmitButton"] button:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 8px 24px #e6005c55}
+button[kind="secondary"]{background:#202024;color:#f5f5f5;border:1px solid #49303a;border-radius:10px;transition:border-color .16s ease,background .16s ease}
+button[kind="secondary"]:hover{border-color:#e6005c;background:#2a171f;color:#fff}
+[data-baseweb="input"]>div,[data-baseweb="textarea"]>div,[data-baseweb="select"]>div,[data-testid="stDateInput"] input,[data-testid="stNumberInput"] input{background:#202024!important;border:1px solid #49303a!important;border-radius:10px!important;color:#f5f5f5!important}
+[data-baseweb="input"] input,[data-baseweb="textarea"] textarea,[data-baseweb="select"] *,[data-testid="stDateInput"] input,[data-testid="stNumberInput"] input{color:#f5f5f5!important}
+[data-baseweb="input"]>div:focus-within,[data-baseweb="textarea"]>div:focus-within,[data-baseweb="select"]>div:focus-within{border-color:#e6005c!important;box-shadow:0 0 0 2px #e6005c33!important}
+[data-baseweb="popover"]{background:#1b1b1e!important;color:#fff!important}
+[role="listbox"],[role="option"]{background:#1b1b1e!important;color:#fff!important}
+[data-baseweb="tag"]{background:#79002f!important;color:#fff!important}
+[data-testid="stTabs"] [role="tablist"]{gap:.35rem;border-bottom:1px solid #40202d}
+[data-testid="stTabs"] button[role="tab"]{color:#c5b8bd;border-radius:10px 10px 0 0}
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"]{color:#ff6ba4;border-bottom:2px solid #ff2d8d}
+[data-testid="stDataFrame"],[data-testid="stTable"]{background:#151515;border:1px solid #3b2630;border-radius:13px;overflow:hidden}
+[data-testid="stAlert"]{background:#1b1418;border:1px solid #6c2340;border-radius:12px;color:#f5f5f5}
+[data-testid="stProgressBar"]>div>div{background:linear-gradient(90deg,#B00035,#E6005C,#FF2D8D)}
+hr{border-color:#38232c}
+@media(max-width:760px){.block-container{padding:1rem .8rem 2rem}.hero{border-radius:16px;padding:1.25rem;margin-bottom:1.1rem}[data-testid="stMetric"]{padding:.9rem;border-radius:14px}div[data-testid="stForm"]{padding:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>""", unsafe_allow_html=True)
 
 def active_user():
@@ -123,7 +157,7 @@ if page == "Dashboard":
             for w in ws:
                 if w["workout_date"] in day_counts and w["status"]=="Completed": day_counts[w["workout_date"]]+=1
             df=pd.DataFrame({"Date":[date.fromisoformat(d).strftime("%a") for d in day_counts],"Completed workouts":list(day_counts.values())})
-            st.bar_chart(df.set_index("Date"), color="#3B82F6", height=250)
+            st.bar_chart(df.set_index("Date"), color="#FF2D8D", height=250)
         with right:
             st.subheader("Completion summary")
             pct=round(done/len(ws)*100) if ws else 0
@@ -459,13 +493,13 @@ elif page == "Reports":
         with left:
             st.subheader("Workout completion")
             counts=pd.DataFrame({"Status":["Completed","Pending"],"Workouts":[len(done),pending]})
-            if ws: st.bar_chart(counts.set_index("Status"),color="#22C55E",height=280)
+            if ws: st.bar_chart(counts.set_index("Status"),color="#E6005C",height=280)
             else: st.info("Log workouts to populate your report.")
         with right:
             st.subheader("Weekly workout activity")
             start=date.today()-timedelta(days=6); days=[(start+timedelta(days=i)).isoformat() for i in range(7)]
             counts=[sum(w["workout_date"]==d and w["status"]=="Completed" for w in ws) for d in days]
-            st.bar_chart(pd.DataFrame({"Day":[date.fromisoformat(d).strftime("%a") for d in days],"Completed workouts":counts}).set_index("Day"),color="#3B82F6")
+            st.bar_chart(pd.DataFrame({"Day":[date.fromisoformat(d).strftime("%a") for d in days],"Completed workouts":counts}).set_index("Day"),color="#FF2D8D")
         st.subheader("Workout history")
         if ws: st.dataframe(pd.DataFrame(ws),use_container_width=True,hide_index=True)
         else: st.info("No workout records available yet.")

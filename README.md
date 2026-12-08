@@ -2,6 +2,8 @@
 
 FitTrack is a personal fitness routine, workout and meal tracker built with Python, Streamlit and SQLite. It gives one user a simple place to plan routines, record training and food portions, and see progress.
 
+The interface uses a responsive black and rosé theme with crimson-to-magenta accents, dark metric cards, matching charts and high-contrast form controls.
+
 ## Abstract and problem statement
 
 Fitness plans, meal notes and workout history are often scattered across apps or memory. FitTrack keeps a profile, planned routines, daily food portions and completed/pending workout records together in a small relational database. Dashboard statistics and reports are calculated from saved records.
