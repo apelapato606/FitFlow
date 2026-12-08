@@ -28,7 +28,7 @@ Fitness plans, meal notes and workout history are often scattered across apps or
 - Log foods by date and meal, enter the consumed portion in grams, and see an estimated calorie total calculated from a built-in per-100-gram reference. Use a package label value for custom foods.
 - Save treat meals or cheat days, plus dated journal entries with an optional mood.
 - Attach an MP4/MOV reason video to each cheat day. FitTrack reads the actual file duration and accepts clips up to 45 seconds.
-- Download a PDF report with routines, workout details, food portions/calorie estimates, cheat-day notes, and journal entries for a chosen date range.
+- Download an admin-ready PDF report with routines, workout details, food portions/calorie estimates, cheat-day notes, and journal entries for a chosen date range.
 - See database-backed dashboard metrics, recent activity, weekly charts and completion reports.
 - Keep the core app independent from third-party AI services. `services/ai_service.py` is a provider-neutral extension point; it makes no API calls.
 

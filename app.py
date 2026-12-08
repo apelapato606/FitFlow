@@ -1,5 +1,6 @@
 """FitTrack — a beginner-friendly fitness routine tracker built with Streamlit."""
 from datetime import date, timedelta
+import logging
 import math
 import time
 import pandas as pd
@@ -505,21 +506,27 @@ elif page == "Reports":
         else: st.info("No workout records available yet.")
 
         st.divider()
-        st.subheader("Download your FitTrack report")
-        st.caption("The PDF includes routine details, workout sessions, food weights and calorie totals, cheat-day notes, and journal entries for the selected date range.")
+        st.subheader("Download an admin-ready report")
+        st.caption("Create a PDF with your routine, workout, food, cheat-day, and journal details for the selected date range.")
         pdf_a,pdf_b=st.columns(2)
         pdf_start=pdf_a.date_input("Report starts",value=date.today()-timedelta(days=30),key="pdf_start")
         pdf_end=pdf_b.date_input("Report ends",value=date.today(),key="pdf_end")
-        if st.button("Prepare PDF",type="primary",key="prepare_pdf"):
-            if pdf_start>pdf_end:
-                st.error("Start date must be on or before end date.")
-            else:
+        if pdf_start>pdf_end:
+            st.error("Start date must be on or before end date.")
+        else:
+            try:
                 pdf_bytes=build_fitness_pdf(user,DB.routine_templates(user["user_id"]),DB.records(user["user_id"]),
                     DB.meals(user["user_id"]),DB.cheat_entries(user["user_id"]),DB.journal_entries(user["user_id"]),pdf_start,pdf_end)
-                st.session_state.fittrack_pdf=pdf_bytes
-                st.session_state.fittrack_pdf_name=f"fittrack-report-{pdf_start.isoformat()}-to-{pdf_end.isoformat()}.pdf"
-                st.success("Your report is ready to download.")
-        if st.session_state.get("fittrack_pdf"):
-            st.download_button("Download PDF report",data=st.session_state.fittrack_pdf,
-                file_name=st.session_state.fittrack_pdf_name,mime="application/pdf",key="download_fittrack_pdf")
+            except Exception:
+                logging.exception("FitFlow admin PDF generation failed")
+                st.error("FitFlow couldn't prepare the PDF. Please review your saved entries and try again.")
+            else:
+                st.download_button(
+                    "Download admin report (PDF)",
+                    data=pdf_bytes,
+                    file_name=f"fitflow-admin-report-{pdf_start.isoformat()}-to-{pdf_end.isoformat()}.pdf",
+                    mime="application/pdf",
+                    type="primary",
+                    key="download_admin_report",
+                )
 
